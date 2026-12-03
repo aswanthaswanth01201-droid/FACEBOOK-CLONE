@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Facebook News Feed Clone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== TOP NAVIGATION BAR ===== -->
+  <header class="navbar">
+    <div class="nav-left">
+      <a class="logo" href="#" aria-label="Home">
+        <span class="logo-circle">f</span>
+        <span class="logo-text">facebook</span>
+      </a>
+      <input class="search-box" type="text" placeholder="Search">
+        <button class="primary-btn" id="post-btn">Search</button>
+    </div>
+
+    <nav class="nav-right">
+      <button class="icon-btn active" title="Home">🏠</button>
+      <button class="icon-btn" title="Messenger (visual only)">💬</button>
+      <button class="icon-btn" title="Notifications">🔔</button>
+      <button class="icon-btn" title="Profile">👤</button>
+      <button class="icon-btn" id="theme-toggle" title="Toggle dark mode">🌙</button>
+    </nav>
+  </header>
+
+  <!-- ===== NEWS FEED (single centered column) ===== -->
+  <main class="feed" id="feed">
+
+    <!-- Create post box -->
+    <section class="create-post" id="create-post">
+      <div class="create-top">
+        <img class="avatar" src="images/me.svg" alt="Your profile picture">
+        <input class="create-input" id="post-input" type="text" placeholder="What's on your mind?">
+      </div>
+      <div class="create-bottom">
+        <button class="primary-btn" id="post-btn">Post</button>
+      </div>
+    </section>
+
+    <!-- Post by Anjali Menon -->
+    <article class="post">
+      <div class="post-header">
+        <img class="avatar" src="images/user1.svg" alt="Anjali Menon">
+        <div>
+          <h3 class="post-name">Anjali Menon</h3>
+          <span class="post-time">2 hours ago</span>
+        </div>
+      </div>
+      <p class="post-text">Sunday morning in Munnar. The mist, the tea gardens and a hot cup of chai. Perfect start to the week! ☕</p>
+      <img class="post-image" src="images/scene1.jpg" alt="A misty tea garden">
+      <div class="post-stats">
+        <span><span class="like-count">24</span> likes</span>
+        <span><span class="comment-count">0</span> comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">👍 Like</button>
+        <button class="comment-btn">💬 Comment</button>
+        <button class="share-btn">↗ Share</button>
+      </div>
+      <div class="comment-section hidden">
+        <ul class="comment-list"></ul>
+        <div class="comment-form">
+          <input class="comment-input" type="text" placeholder="Write a comment...">
+          <button class="comment-submit primary-btn">Post</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Post by Rahul Krishnan -->
+    <article class="post">
+      <div class="post-header">
+        <img class="avatar" src="images/user2.svg" alt="Rahul Krishnan">
+        <div>
+          <h3 class="post-name">Rahul Krishnan</h3>
+          <span class="post-time">5 hours ago</span>
+        </div>
+      </div>
+      <p class="post-text">Just finished my first HTML and CSS project. Learning to code is hard, but so rewarding. Keep going, everyone! 💻</p>
+      <div class="post-stats">
+        <span><span class="like-count">41</span> likes</span>
+        <span><span class="comment-count">0</span> comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">👍 Like</button>
+        <button class="comment-btn">💬 Comment</button>
+        <button class="share-btn">↗ Share</button>
+      </div>
+      <div class="comment-section hidden">
+        <ul class="comment-list"></ul>
+        <div class="comment-form">
+          <input class="comment-input" type="text" placeholder="Write a comment...">
+          <button class="comment-submit primary-btn">Post</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Post by Fatima Noor -->
+    <article class="post">
+      <div class="post-header">
+        <img class="avatar" src="images/user3.svg" alt="Fatima Noor">
+        <div>
+          <h3 class="post-name">Fatima Noor</h3>
+          <span class="post-time">Yesterday at 6:30 PM</span>
+        </div>
+      </div>
+      <p class="post-text">Evening walk by the beach. Nothing beats a Kerala sunset. 🌅</p>
+      <img class="post-image" src="images/scene2.jpeg" alt="Sunset at the beach">
+      <div class="post-stats">
+        <span><span class="like-count">67</span> likes</span>
+        <span><span class="comment-count">0</span> comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">👍 Like</button>
+        <button class="comment-btn">💬 Comment</button>
+        <button class="share-btn">↗ Share</button>
+      </div>
+      <div class="comment-section hidden">
+        <ul class="comment-list"></ul>
+        <div class="comment-form">
+          <input class="comment-input" type="text" placeholder="Write a comment...">
+          <button class="comment-submit primary-btn">Post</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Post by Arjun Das -->
+    <article class="post">
+      <div class="post-header">
+        <img class="avatar" src="images/user4.svg" alt="Arjun Das">
+        <div>
+          <h3 class="post-name">Arjun Das</h3>
+          <span class="post-time">Yesterday at 9:10 AM</span>
+        </div>
+      </div>
+      <p class="post-text">Coffee tip: the best ideas come right after the first sip. What is your morning routine?</p>
+      <div class="post-stats">
+        <span><span class="like-count">12</span> likes</span>
+        <span><span class="comment-count">0</span> comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">👍 Like</button>
+        <button class="comment-btn">💬 Comment</button>
+        <button class="share-btn">↗ Share</button>
+      </div>
+      <div class="comment-section hidden">
+        <ul class="comment-list"></ul>
+        <div class="comment-form">
+          <input class="comment-input" type="text" placeholder="Write a comment...">
+          <button class="comment-submit primary-btn">Post</button>
+        </div>
+      </div>
+    </article>
+
+    <!-- Post by Meera Joseph -->
+    <article class="post">
+      <div class="post-header">
+        <img class="avatar" src="images/user5.svg" alt="Meera Joseph">
+        <div>
+          <h3 class="post-name">Meera Joseph</h3>
+          <span class="post-time">2 days ago</span>
+        </div>
+      </div>
+      <p class="post-text">Weekend trip with friends to the hills. Memories made, phones kept away. 🏔️</p>
+      <img class="post-image" src="images/scene3.jpg" alt="Hills and mountains">
+      <div class="post-stats">
+        <span><span class="like-count">89</span> likes</span>
+        <span><span class="comment-count">0</span> comments</span>
+      </div>
+      <div class="post-actions">
+        <button class="like-btn">👍 Like</button>
+        <button class="comment-btn">💬 Comment</button>
+        <button class="share-btn">↗ Share</button>
+      </div>
+      <div class="comment-section hidden">
+        <ul class="comment-list"></ul>
+        <div class="comment-form">
+          <input class="comment-input" type="text" placeholder="Write a comment...">
+          <button class="comment-submit primary-btn">Post</button>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- Share / info message -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

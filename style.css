@@ -1,0 +1,214 @@
+/* ===== 1. CSS VARIABLES (colors for light and dark mode) ===== */
+:root {
+  --bg: #ffffff;
+  --card: #ffffff;
+  --text: #1c1e21;
+  --muted: #65676b;
+  --border: #dddfe2;
+  --input-bg: #f0f2f5;
+  --hover: #e4e6eb;
+  --primary: #1877f2;
+  --primary-dark: #145dbf;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Dark mode: only the variable values change */
+[data-theme="dark"] {
+  --bg: #18191a;
+  --card: #242526;
+  --text: #e4e6eb;
+  --muted: #b0b3b8;
+  --border: #3e4042;
+  --input-bg: #3a3b3c;
+  --hover: #4e4f50;
+  --primary: #2d88ff;
+  --primary-dark: #4599ff;
+  --shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+
+/* ===== 2. BASIC RESET ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  transition: background-color 0.2s, color 0.2s;
+}
+
+button, input { font-family: inherit; font-size: 15px; }
+button { cursor: pointer; }
+.hidden { display: none; }
+
+/* ===== 3. TOP NAVIGATION BAR ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 16px;
+  background-color: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.nav-left { display: flex; align-items: center; gap: 8px; flex: 1; }
+
+.logo { display: flex; align-items: center; gap: 6px; text-decoration: none; }
+.logo-circle {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 26px; font-weight: bold;
+  display: flex; align-items: center; justify-content: center;
+}
+.logo-text { color: var(--primary); font-size: 22px; font-weight: bold; }
+
+.search-box {
+  width: 100%; max-width: 240px;
+  padding: 10px 14px;
+  border: none; border-radius: 20px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+.nav-right { display: flex; align-items: center; gap: 6px; }
+
+.icon-btn {
+  width: 42px; height: 42px;
+  border: none; border-radius: 50%;
+  background-color: var(--input-bg);
+  color: var(--text);
+  font-size: 19px;
+  display: flex; align-items: center; justify-content: center;
+}
+.icon-btn:hover { background-color: var(--hover); }
+.icon-btn.active { color: var(--primary); }
+
+/* ===== 4. NEWS FEED (one centered column) ===== */
+.feed {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 20px 12px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Shared card style */
+.create-post, .post {
+  background-color: var(--card);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  padding: 14px;
+}
+
+/* ===== 5. CREATE POST BOX ===== */
+.create-top { display: flex; align-items: center; gap: 10px; }
+.create-input {
+  flex: 1;
+  padding: 11px 16px;
+  border: none; border-radius: 22px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+.create-bottom {
+  display: flex; justify-content: flex-end;
+  margin-top: 12px; padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.primary-btn {
+  padding: 9px 22px;
+  border: none; border-radius: 6px;
+  background-color: var(--primary);
+  color: #fff; font-weight: bold;
+}
+.primary-btn:hover { background-color: var(--primary-dark); }
+
+/* ===== 6. POSTS ===== */
+.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+
+.post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.post-name { font-size: 15px; }
+.post-time { font-size: 13px; color: var(--muted); }
+.post-text { font-size: 16px; line-height: 1.45; margin-bottom: 12px; }
+
+.post-image {
+  display: block;
+  width: calc(100% + 28px);   /* stretch to the card edges */
+  margin: 0 -14px 12px;
+  max-height: 420px;
+  object-fit: cover;
+}
+
+.post-stats {
+  display: flex; justify-content: space-between;
+  font-size: 14px; color: var(--muted);
+  padding-bottom: 10px;
+}
+
+.post-actions {
+  display: flex;
+  border-top: 1px solid var(--border);
+  padding-top: 6px; gap: 4px;
+}
+.post-actions button {
+  flex: 1;
+  padding: 9px 4px;
+  border: none; border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: bold;
+}
+.post-actions button:hover { background-color: var(--hover); }
+.post-actions button.liked { color: var(--primary); }
+
+/* ===== 7. COMMENTS ===== */
+.comment-section { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 10px; }
+.comment-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+.comment-list li {
+  align-self: flex-start;
+  background-color: var(--input-bg);
+  padding: 8px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  word-break: break-word;
+}
+.comment-list li b { display: block; font-size: 13px; }
+.comment-form { display: flex; gap: 8px; }
+.comment-input {
+  flex: 1;
+  padding: 9px 14px;
+  border: none; border-radius: 20px;
+  background-color: var(--input-bg);
+  color: var(--text);
+  outline: none;
+}
+
+/* ===== 8. SHARE MESSAGE (toast) ===== */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  background-color: #323436; color: #fff;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  z-index: 20;
+}
+
+/* ===== 9. MOBILE (small screens) ===== */
+@media (max-width: 600px) {
+  .logo-text { display: none; }
+  .navbar { padding: 8px; }
+  .nav-right { gap: 4px; }
+  .icon-btn { width: 36px; height: 36px; font-size: 16px; }
+  .search-box { padding: 9px 12px; }
+  .feed { padding: 12px 8px 40px; }
+}
